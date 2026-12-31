@@ -346,7 +346,7 @@ async function maybeNotifyJobDone(job) {
   const message = job.status === "done" ? isZh ? `${job.title || "\u60A8\u7684\u6DF1\u5EA6\u7B80\u62A5"} \u5DF2\u5B8C\u6210\u5E76\u540C\u6B65\u53D1\u9001\u81F3 Google \u90AE\u7BB1\u3002` : `${job.title || "Your Deep Brief"} is ready and emailed to your Google inbox.` : isZh ? `${job.title || "\u4EFB\u52A1"} \u72B6\u6001\uFF1A${job.status}\u3002\u70B9\u51FB\u67E5\u770B\u8BE6\u60C5\u4E0E\u8FD4\u70B9\u72B6\u6001\u3002` : `${job.title || "Task"} status: ${job.status}. Open Aura to view details.`;
   chrome.notifications.create(`aura_job_${job.job_id}`, {
     type: "basic",
-    iconUrl: chrome.runtime.getURL("icons/icon128.png"),
+    iconUrl: chrome.runtime.getURL("icon128.png"),
     title,
     message,
     priority: 1

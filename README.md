@@ -16,7 +16,7 @@ Most AI sidebars give you an instant summary. Aura does the opposite: it stress-
 
 1. Open any article, product page, or document in your browser.
 2. Click the Aura toolbar icon — a local preview of the page is extracted on-device, no account needed.
-3. Pick a decision template (competitor teardown, PRD review, investment / risk audit, article deep-read, and more) and set your budget.
+3. Pick a decision template (competitor teardown, PRD review, investment / risk audit, article deep-read, and more) and set a credit budget for the run.
 4. The analysis runs asynchronously. In 10–20 minutes you get a structured brief in the side panel — not a chat transcript, a document built for a decision.
 5. Right-click selected text, the page, or an image to start an analysis from the context menu.
 
@@ -33,7 +33,7 @@ Aura is built to ask for as little as possible, and this repository is the proof
 
 - **Zero site access at install.** The extension ships with no broad host permission granted.
 - `activeTab` + `scripting`: extract the content of the tab you explicitly invoke Aura on.
-- **Optional host permissions** (`https://*/*`, `http://*/*`): requested at runtime only when you start an analysis, so pages opened before install can still be analyzed. Decline it and Aura works in a limited mode. Nothing is read before you grant it.
+- **Optional host permissions** (`https://*/*`, `http://*/*`): requested at runtime only when you start an analysis, so pages opened before install can still be analyzed. Decline it and Aura works in a limited mode (paste text or import local PDFs/images instead). Nothing is read before you grant it.
 - `sidePanel`: the entire UI lives in the browser side panel.
 - `storage`: job state and preferences, stored locally.
 - `alarms`: poll for finished reports.
@@ -54,14 +54,15 @@ Reports are pay-per-brief with credits — no subscription. See [aura.x2-agents.
 The extension is plain Manifest V3, no build step:
 
 ```bash
-git clone <this-repo>
+git clone https://github.com/cici42x/aura.git
+cd aura
 # Chrome/Edge → Extensions → Developer mode → Load unpacked → select this folder
 ```
 
 - `manifest.json` — MV3 manifest
 - `background.js` — service worker (context menus, job polling, badge)
 - `sidepanel.html / .css / .js` — side panel UI
-- `extractor.js` — on-device page content extraction
+- `extractor.js` — on-device page content extraction; bundles [Defuddle](https://github.com/kepano/defuddle) (MIT) so the repo can be loaded unpacked with zero build step
 
 The analysis backend is a separate service and is not part of this repository; the extension talks to `https://aura.x2-agents.com`.
 
