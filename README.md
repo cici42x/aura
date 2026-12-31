@@ -6,6 +6,10 @@
 
 Most AI sidebars give you an instant summary. Aura does the opposite: it stress-tests the page in front of you — a competitor landing page, a pricing page, a PRD, a long article — and returns a structured decision brief you can act on: what the page claims, where the claims break, what it means for your decision, and what to do next.
 
+![Local preview in the side panel](docs/01-local-preview.png)
+
+![Sample decision brief](docs/05-sample-report.png)
+
 ## Install
 
 - **Microsoft Edge**: [Aura on Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/mlcldcjjelhjjapnfnbdfbgmgjappkdk)
@@ -20,8 +24,6 @@ Most AI sidebars give you an instant summary. Aura does the opposite: it stress-
 4. The analysis runs asynchronously. In 10–20 minutes you get a structured brief in the side panel — not a chat transcript, a document built for a decision.
 5. Right-click selected text, the page, or an image to start an analysis from the context menu.
 
-
-Screenshots are on the [Edge Add-ons listing](https://microsoftedge.microsoft.com/addons/detail/mlcldcjjelhjjapnfnbdfbgmgjappkdk).
 
 ## Why not just use a free AI sidebar?
 
