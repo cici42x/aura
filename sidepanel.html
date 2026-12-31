@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aura Deep Brief</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <div class="viewport">
+    <div class="viewport-main">
+      <!-- Top Header -->
+      <header class="top-header is-idle">
+        <button class="status-capsule" id="btnBrandHome" type="button" aria-label="Aura home">
+          <span class="status-capsule-dot" id="headerStatusDot" aria-hidden="true"></span>
+          <span id="headerStatusText">Aura · Deep Brief</span>
+        </button>
+        <div class="top-tools">
+          <button class="pill-mini" id="btnOpenJobs" type="button">
+            <span id="txtJobsBtn">History</span>
+            <span class="badge-num" id="jobsBadge">
+              <span class="badge-live-dot hidden" id="jobsLiveDot" aria-hidden="true"></span>
+              <span id="jobsCount">0</span>
+            </span>
+          </button>
+          <button class="pill-mini icon-only" id="btnTheme" type="button" aria-label="Toggle theme" title="Toggle theme">
+            <svg id="iconSun" class="hidden" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+            <svg id="iconMoon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
+          <button class="pill-mini lang-mini" id="btnLang" type="button" aria-label="Switch language">中</button>
+        </div>
+      </header>
+
+      <!-- Auth Awaiting Strip -->
+      <div class="auth-wait-strip hidden" id="authWaitingBanner" role="status">
+        <span id="authWaitingTxt">Google sign-in opened — draft restores automatically</span>
+        <div class="auth-wait-actions">
+          <button class="tiny-link" id="btnCheckAuthNow" type="button">I've signed in</button>
+          <button class="tiny-link muted" id="btnCancelAuthWait" type="button">Cancel</button>
+        </div>
+      </div>
+
+      <!-- STEP 01: Swiss Minimalist Poster -->
+      <section id="viewStep1" class="view-pane view-step1">
+        <div class="step1-card-wrap">
+        <div class="main-card main-card-step1">
+          <div class="step-row">
+            <span class="step-eyebrow" id="s1Eyebrow">Beyond a 30-second summary</span>
+            <div class="step-dots" aria-hidden="true">
+              <span class="step-dot is-on"></span>
+              <span class="step-dot"></span>
+            </div>
+          </div>
+
+          <p class="hero-kicker hidden" id="s1Kicker"></p>
+
+          <h1 class="hero-statement">
+            <span class="hero-big-line hero-main-line">
+              <span class="hero-emph-main" id="heroBigMain">A summary tells you what they said.<br />Aura shows what they missed.</span>
+            </span>
+          </h1>
+          <p class="hero-note" id="s1Note">Multi-angle reasoning around your question in the background (~10–20 min).</p>
+
+          <div class="hero-meta-row">
+            <span class="hero-emph-num" id="heroBigNum">10–20 min</span>
+            <span class="hero-connector" id="heroConnector">· Deep Brief</span>
+          </div>
+
+          <!-- Restricted / Unauthorized Notice Banner -->
+          <div class="notice-banner hidden" id="restrictedBanner" role="status">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="8" x2="12" y2="12" />
+              <line x1="12" y1="16" x2="12.01" y2="16" />
+            </svg>
+            <span id="txtRestricted">This browser page is protected and cannot be read directly.</span>
+          </div>
+
+          <!-- Kept hidden in DOM for ID compatibility; trust micro-copy moved directly under CTA -->
+          <div class="page-ready-row hidden" id="pageReadyRow">
+            <div class="page-ready-left">
+              <span class="trust-dot" id="readyDot" aria-hidden="true"></span>
+              <span id="txtReady">Zero access until click</span>
+            </div>
+          </div>
+
+          <!-- Primary Pill CTA -->
+          <button class="cta-pill" id="btnCapturePage" type="button">
+            <span class="spinner hidden" id="captureSpinner" aria-hidden="true"></span>
+            <span id="s1CtaText">Analyze this page</span>
+            <span id="s1CtaArrow" aria-hidden="true">→</span>
+          </button>
+
+          <div class="s1-micro-meta" id="s1MicroMeta">
+            <p id="s1TrustMicro">Zero access until click</p>
+            <p id="s1LimitMicro" class="hidden"></p>
+          </div>
+        </div>
+
+        <div class="value-rail s1-deliverables">
+          <p class="value-punch" id="s1Punch">What's inside your brief</p>
+          <div class="value-pillars" id="s1Pillars">
+            <span class="pillar-item is-accent">✦ Executive verdict</span>
+            <span class="pillar-item">01 Deep insight</span>
+            <span class="pillar-item">02 Lateral thinking</span>
+            <span class="pillar-item">03 Risks &amp; blind spots</span>
+            <span class="pillar-item is-accent">→ Smallest validation step</span>
+          </div>
+        </div>
+        </div>
+
+        <!-- Bottom-anchored secondary pill actions -->
+        <div class="secondary-zone">
+          <div class="paste-panel hidden" id="pastePanel">
+            <label class="sr-only" for="pasteInput" id="lblPasteInput">Paste text to analyze</label>
+            <textarea class="paste-area" id="pasteInput" placeholder="Paste any article, proposal, or competitor page…"></textarea>
+            <div class="paste-meta-row">
+              <div class="paste-tools">
+                <button class="tiny-link" id="btnFillSamplePaste" type="button">Insert sample</button>
+                <button class="tiny-link muted hidden" id="btnClearPaste" type="button">Clear</button>
+              </div>
+              <span class="char-count" id="pasteCount">0 / 20,000</span>
+            </div>
+            <button class="cta-pill-sm" id="btnUsePaste" type="button">
+              <span id="txtUsePaste">Continue with text</span>
+              <span aria-hidden="true">→</span>
+            </button>
+            <div class="local-import-wrap">
+              <label class="sr-only" for="localFileInput" id="lblLocalFileInput">Choose local image or PDF file</label>
+              <button class="local-import-btn" id="btnPickLocalFile" type="button">Or import local image / PDF</button>
+              <input id="localFileInput" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp" class="hidden" />
+            </div>
+          </div>
+
+          <div class="secondary-pill-row">
+            <button class="secondary-pill" id="btnTogglePaste" type="button" aria-expanded="false">Paste text instead</button>
+            <button class="secondary-pill" id="btnSample" type="button">Example brief</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 02: Pure Capsule Lens + Disclosure -->
+      <section id="viewStep2" class="view-pane hidden">
+        <div class="main-card">
+        <div class="step-row">
+          <button class="back-pill" id="btnBackS1" type="button">← <span id="txtBackS1">Back</span></button>
+          <div class="step-dots" aria-hidden="true">
+            <span class="step-dot"></span>
+            <span class="step-dot is-on"></span>
+          </div>
+        </div>
+
+        <!-- Source Chip -->
+        <button class="source-chip" id="btnTogglePreview" type="button" aria-expanded="false">
+          <div class="source-chip-left">
+            <span class="source-chip-title" id="chipTitle">Untitled page</span>
+            <span class="source-chip-domain" id="chipDomain">Web article</span>
+          </div>
+          <span class="source-chip-meta" id="chipMeta">0 chars ▾</span>
+        </button>
+
+        <!-- Local Preview Drawer -->
+        <div class="preview-drawer hidden" id="previewDrawer">
+          <img id="previewThumb" class="preview-thumb hidden" alt="" />
+          <p class="preview-text" id="previewText"></p>
+          <div id="previewWarnings" class="preview-warnings hidden"></div>
+          <div class="budget-bar">
+            <div class="budget-fill" id="budgetFill"></div>
+          </div>
+          <div class="preview-foot">
+            <span id="budgetLabel">0% of single-run limit</span>
+            <div class="preview-foot-links">
+              <button class="tiny-link hidden" id="btnRecaptureFull" type="button">Capture full page</button>
+              <button class="tiny-link" id="btnRepaste" type="button">Paste instead</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="selection-bar hidden" id="selectionBar">
+          <span id="selectionBarText">Captured highlighted selection</span>
+          <button class="tiny-link" id="btnSelectionFullPage" type="button">Capture full page</button>
+        </div>
+
+        <!-- Explicit Non-Silent Truncation / Trim Pill -->
+        <div class="trunc-wrap hidden" id="truncWrap" role="status">
+          <div class="trunc-pill">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+              <line x1="12" y1="9" x2="12" y2="13" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+            <span id="txtTrunc">Source exceeds limit. Choose how to keep text.</span>
+          </div>
+          <div class="trim-btns">
+            <button class="trim-btn" id="btnTrimHead" type="button">Keep first 20,000</button>
+            <button class="trim-btn" id="btnToggleSectionTrim" type="button">Trim by section</button>
+          </div>
+          <div class="section-picker hidden" id="sectionPicker"></div>
+        </div>
+
+        <h1 class="big-title" id="s2Title">What should we focus on?</h1>
+        <p class="big-sub" id="s2Sub">Pick an angle to start — no prompt writing needed.</p>
+
+        <!-- 2x2 Lens Capsules -->
+        <div class="lens-pills" id="lensPills" role="group" aria-label="Research lens"></div>
+
+        <!-- Dynamic 1-line lens focus -->
+        <div class="lens-hint" id="lensHint"></div>
+
+        <!-- Custom Question Input (only visible for "custom" capsule) -->
+        <div class="custom-wrap hidden" id="customWrap">
+          <label class="sr-only" for="customInput" id="lblCustomInput">Enter custom research question</label>
+          <textarea class="question-input" id="customInput" maxlength="400" placeholder="Type the question you want answered…"></textarea>
+          <div class="custom-meta">
+            <div class="prompt-chips" id="promptChips"></div>
+            <span class="char-count" id="customCount">0 / 400</span>
+          </div>
+        </div>
+
+        <!-- Permanent 1-line Expandable CWS Compliance Disclosure -->
+        <div class="accordion" id="accDisclosure">
+          <button class="accordion-head" id="btnAccDisclosure" type="button" aria-expanded="false">
+            <span id="txtDisclosureSummary">Sent encrypted to Aura · Details</span>
+            <svg class="chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
+          <div class="accordion-body hidden" id="bodyAccDisclosure"></div>
+        </div>
+
+        <!-- Account & Quota Line -->
+        <div class="account-line">
+          <span id="txtDeliverTo">Not signed in · verified on submit</span>
+          <span id="txtQuota"></span>
+          <button class="tiny-link hidden" id="btnQuickSignIn" type="button">Sign in</button>
+        </div>
+
+        <!-- Lightweight intake/check Precheck Feedback Card -->
+        <div class="intake-card hidden" id="intakeCard" role="alert">
+          <div class="intake-title" id="intakeTitle"></div>
+          <p class="intake-reason" id="intakeReason"></p>
+          <ul class="intake-missing hidden" id="intakeMissing"></ul>
+          <p class="intake-note hidden" id="intakeNote"></p>
+          <div class="intake-actions" id="intakeActions"></div>
+        </div>
+
+        <button class="cta-pill" id="btnSubmit" type="button">
+          <span class="spinner hidden" id="submitSpinner" aria-hidden="true"></span>
+          <span id="s2CtaText">Start deep analysis</span>
+          <span id="s2CtaArrow" aria-hidden="true">→</span>
+        </button>
+        </div>
+      </section>
+
+      <!-- VIEW C: Async Progress Timeline -->
+      <section id="viewProgress" class="view-pane hidden">
+        <div class="step-row">
+          <button class="back-pill" id="btnProgBack" type="button">← <span id="txtProgBack">History</span></button>
+          <span class="live-pill" id="progLivePill">
+            <span class="dot" id="progLiveDot" aria-hidden="true"></span>
+            <span id="progLiveLabel">Running · 00:00</span>
+          </span>
+        </div>
+
+        <h1 class="progress-title" id="progTitle">Building your Deep Brief</h1>
+        <p class="progress-sub" id="progSub">Safe to close this panel. We will email your Google inbox and update this list when done.</p>
+
+        <div class="progress-fail-box hidden" id="progFailBox" role="alert">
+          <strong id="progFailReason"></strong>
+          <span id="progFailRefund">System error — 1 credit has been automatically refunded.</span>
+        </div>
+
+        <div class="progress-source">
+          <span class="progress-source-tag" id="progLensTag">Find flaws &amp; risks</span>
+          <span class="progress-source-name" id="progSourceName"></span>
+        </div>
+
+        <ol class="timeline" id="progTimeline"></ol>
+
+        <div class="progress-actions">
+          <button class="pill-outline" id="btnProgNew" type="button">Analyze another</button>
+          <button class="pill-outline" id="btnProgRefresh" type="button">Refresh</button>
+        </div>
+
+        <button class="btn-ghost-center" id="btnProgCancelAsk" type="button">Cancel &amp; purge this run</button>
+        <p class="prog-nocancel-note hidden" id="progNoCancelNote"></p>
+        <div class="danger-panel hidden" id="progDangerPanel">
+          <p class="danger-copy" id="txtProgDangerCopy">This cancels the run and permanently removes uploaded source text.</p>
+          <div class="danger-btns">
+            <button class="btn-danger-ghost" id="btnProgCancelNo" type="button">Keep running</button>
+            <button class="btn-danger-solid" id="btnProgCancelYes" type="button">Confirm purge</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW D: History & Reports -->
+      <section id="viewJobs" class="view-pane hidden">
+        <div class="drawer-head">
+          <h2 class="drawer-title" id="jobsTitle">History &amp; Briefs</h2>
+          <div class="drawer-right">
+            <button class="pill-mini icon-only" id="btnNotifyToggle" type="button" aria-label="Toggle desktop alerts" title="Desktop completion alerts (optional permission)">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+              </svg>
+            </button>
+            <button class="back-pill" id="btnCloseJobs" type="button">← <span id="txtCloseJobs">Back</span></button>
+          </div>
+        </div>
+        <div id="jobsList"></div>
+      </section>
+
+      <!-- VIEW E: Editorial Deep Brief -->
+      <section id="viewReport" class="view-pane hidden">
+        <div class="drawer-head">
+          <button class="back-pill" id="btnBackReport" type="button">← <span id="txtBackReport">Back</span></button>
+          <div class="drawer-right">
+            <a id="reportExternalLink" class="pill-mini link-mini hidden" href="#" target="_blank" rel="noopener noreferrer">Web view ↗</a>
+            <div class="more-menu-anchor">
+              <button class="pill-mini icon-only" id="btnMoreDanger" type="button" aria-label="More options" aria-expanded="false">⋯</button>
+              <div class="more-popover hidden" id="dangerMenu" role="menu">
+                <button class="more-item" id="btnMenuCopy" type="button" role="menuitem">Copy .md</button>
+                <button class="more-item" id="btnMenuExport" type="button" role="menuitem">Export .md</button>
+                <div class="more-divider" id="menuDangerDivider"></div>
+                <button class="more-item is-danger" id="btnPurgeAsk" type="button" role="menuitem">Permanently purge brief &amp; source</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <article class="report-card">
+          <div id="reportContent"></div>
+
+          <div class="report-actions">
+            <button class="pill-outline" id="btnCopy" type="button">Copy .md</button>
+            <button class="pill-outline" id="btnExport" type="button">Export .md</button>
+          </div>
+
+          <div class="sample-cta-wrap hidden" id="sampleCtaWrap">
+            <button class="cta-pill-sm" id="btnUseSampleFlow" type="button">
+              <span id="txtUseSampleFlow">Analyze this page with this angle</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+
+          <!-- 7-day free follow-up (real completed reports only) -->
+          <div class="followup-wrap hidden" id="followupCard">
+            <div class="followup-head">
+              <span class="followup-k" id="followupEyebrow">1 free follow-up within 7 days</span>
+              <span class="followup-exp" id="followupExpire"></span>
+            </div>
+            <div id="followupFormWrap" class="followup-form">
+              <label class="sr-only" for="followupInput" id="lblFollowupInput">Enter free follow-up question</label>
+              <textarea class="question-input" id="followupInput" rows="2" placeholder="Ask 1 follow-up grounded in this brief (0 credits)…"></textarea>
+              <button class="cta-pill-sm" id="btnSubmitFollowup" type="button">Submit free follow-up</button>
+            </div>
+            <p class="followup-note hidden" id="followupStatusText"></p>
+          </div>
+
+          <div class="danger-panel hidden" id="reportDangerPanel">
+            <p class="danger-copy" id="txtReportDangerCopy">This permanently deletes the brief and source text from our servers.</p>
+            <div class="danger-btns">
+              <button class="btn-danger-ghost" id="btnPurgeNo" type="button">Cancel</button>
+              <button class="btn-danger-solid" id="btnPurgeYes" type="button">Purge forever</button>
+            </div>
+          </div>
+        </article>
+      </section>
+    </div>
+
+    <footer class="footer-bar">
+      <a id="fPrivacy" href="https://aura.x2-agents.com/privacy" target="_blank" rel="noopener noreferrer">Privacy</a>
+      <span>·</span>
+      <a id="fTerms" href="https://aura.x2-agents.com/terms" target="_blank" rel="noopener noreferrer">Terms</a>
+      <span>·</span>
+      <a id="fRefund" href="https://aura.x2-agents.com/refund" target="_blank" rel="noopener noreferrer">Refunds</a>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <!-- Paywall Modal (delayed until Submit when credits == 0 / 402) -->
+  <div id="paywallModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="paywallTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2 id="paywallTitle" class="modal-title">Out of credits</h2>
+        <button id="btnClosePaywall" class="tiny-link muted" type="button">Close</button>
+      </div>
+      <p id="paywallSub" class="modal-sub">Your preview and angle are saved. Pick an option to continue:</p>
+
+      <button id="btnBuyIntro" class="pack-btn is-primary" type="button">
+        <div class="pack-main">
+          <strong id="packIntroLabel">Intro Pack · 3 Deep Briefs</strong>
+          <span id="packIntroPrice" class="pack-price">$4.99</span>
+        </div>
+        <div class="pack-sub">
+          <span id="packIntroUnit">$1.66 / brief · 1 per account</span>
+          <span id="packIntroGuarantee">0 credits on rejection · auto-refund</span>
+        </div>
+      </button>
+
+      <button id="btnBuyStandard" class="pack-btn" type="button">
+        <div class="pack-main">
+          <strong id="packStdLabel">Standard Pack · 15 Deep Briefs</strong>
+          <span id="packStdPrice" class="pack-price">$19.99</span>
+        </div>
+        <div class="pack-sub">
+          <span id="packStdUnit">$1.33 / brief</span>
+          <span id="packStdGuarantee">0 credits on rejection · auto-refund</span>
+        </div>
+      </button>
+
+      <div class="divider-or"><span id="orLabel">or</span></div>
+
+      <button id="btnFreeDraw" class="pill-outline full-w" type="button">
+        Enter daily free draw (10 winners/day)
+      </button>
+      <p id="paywallMsg" class="modal-msg hidden"></p>
+    </div>
+  </div>
+
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>

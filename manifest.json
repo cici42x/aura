@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "Aura: Deep Research & Decision Brief for Any Webpage",
+  "short_name": "Aura",
+  "version": "0.2.1",
+  "description": "Turn any webpage into a deep research decision brief. Local preview, zero site access at install, report in 10–20 min.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "sidePanel",
+    "storage",
+    "alarms",
+    "contextMenus"
+  ],
+  "optional_permissions": [
+    "notifications"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "host_permissions": [
+    "https://aura.x2-agents.com/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Open Aura Deep Brief",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'self' https://aura.x2-agents.com"
+  }
+}
