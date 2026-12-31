@@ -42,7 +42,7 @@ Aura is built to ask for as little as possible, and this repository is the proof
 - `contextMenus`: "Analyze selected text / this page / this image with Aura" right-click entries. No content is read until you click one.
 - `notifications` (optional): tell you when a report is ready.
 - Host access to `aura.x2-agents.com` only, for the analysis API.
-- No remote code: all JavaScript is bundled in this repo, CSP is `script-src 'self'`.
+- No remote code: all JavaScript is bundled in this repo. CSP is `script-src 'self'; object-src 'self'; connect-src 'self' https://aura.x2-agents.com` — the browser itself blocks network requests to any third party.
 
 Full policy: [aura.x2-agents.com/privacy](https://aura.x2-agents.com/privacy)
 
