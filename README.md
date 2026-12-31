@@ -1,5 +1,7 @@
 # Aura: Deep Research & Decision Brief for Any Webpage
 
+<p align="center"><img src="icon128.png" width="96" alt="Aura logo"></p>
+
 **Turn any webpage into a deep research decision brief — in 10–20 minutes, from your browser side panel.**
 
 Most AI sidebars give you an instant summary. Aura does the opposite: it stress-tests the page in front of you — a competitor landing page, a pricing page, a PRD, a long article — and returns a structured decision brief you can act on: what the page claims, where the claims break, what it means for your decision, and what to do next.
